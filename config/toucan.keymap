@@ -120,8 +120,8 @@ HUN_LETTER(hu_uu, J, U)  // ű
             display-name = "HUN";
             bindings = <
                 &trans &trans &trans &hu_ee &trans &trans     &trans &hu_ua &hu_ii &hu_oa &trans &trans
-                &trans &hu_aa &trans &trans &trans &trans     &trans &hu_ud &trans &hu_od &trans &trans
-                &trans &trans &trans &trans &trans &trans     &trans &hu_uu &trans &hu_oo &trans &trans
+                &trans &hu_aa &trans &trans &trans &trans     &trans &hu_ud &trans &hu_od &hu_oo &trans
+                &trans &trans &trans &trans &trans &trans     &trans &hu_uu &trans &trans &trans &trans
                                      &trans &trans &trans     &trans &trans &trans
             >;
         };
