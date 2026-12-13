@@ -63,6 +63,17 @@ HUN_LETTER(hu_uu, J, U)  // ű
             quick-tap-ms = <175>;
             bindings = <&mo>, <&kp>;
         };
+
+        // Tap: D. Hold: left Option (AeroSpace/Neru shortcuts). Same timing as Space.
+        hd: hold_d {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "D / Option";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
     };
 
     conditional_layers {
@@ -80,7 +91,7 @@ HUN_LETTER(hu_uu, J, U)  // ű
             display-name = "BASE";
             bindings = <
                 &kp TAB   &kp Q &kp W        &kp E &kp R &kp T            &kp Y &kp U &kp I     &kp O            &kp P              &kp BSPC
-                &kp LCTRL &kp A &kp S        &kp D &kp F &mt LALT G       &kp H &kp J &kp K     &kp L            &kp SEMI           &kp SQT
+                &kp LCTRL &kp A &kp S        &hd LALT D &kp F &kp G       &kp H &kp J &kp K     &kp L            &kp SEMI           &kp SQT
                 &kp LSHFT &mt LCTRL Z &kp X  &kp C &kp V &kp B            &kp N &kp M &kp COMMA &mt RCTRL DOT    &mt LSHFT FSLH     &kp ESC
                                 &mt LGUI ESC &lt NAV TAB &hs HUN SPACE    &mt RSHFT RET &lt SYM BSPC &kp RALT
             >;
