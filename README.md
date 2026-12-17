@@ -34,7 +34,7 @@ Hold Space and tap the key. Hold the Enter thumb (Shift) as well for a capital.
 | ö ü | Space + `L` `J` |
 | ő ű | Space + `;` `M` |
 
-This needs the macOS **ABC – Extended** input source (System Settings, Keyboard, Input Sources). The accents send the right Option key, so in terminals such as Ghostty set `macos-option-as-alt = left`, or the dead key turns into an Alt code and you get `eo` instead of ó. Plain ABC covers á é í ó ú ö ü but not ő and ű. ő and ű use Option + `J`, so no other shortcut on your Mac can use it.
+This needs the macOS **ABC – Extended** input source (System Settings, Keyboard, Input Sources). In terminals such as Ghostty set `macos-option-as-alt = right`, or the left Option turns into an Alt code and you get `eo` instead of ó. Plain ABC covers á é í ó ú ö ü but not ő and ű. ő and ű use Option + `J`, so no other shortcut on your Mac can use it.
 
 ### Terminal navigation
 

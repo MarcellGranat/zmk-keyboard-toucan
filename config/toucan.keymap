@@ -21,14 +21,14 @@
                 #binding-cells = <0>; \
                 wait-ms = <10>; \
                 tap-ms = <10>; \
-                bindings = <&kp RA(dead) &kp letter>; \
+                bindings = <&kp LA(dead) &kp letter>; \
             }; \
             name##_up: name##_up { \
                 compatible = "zmk,behavior-macro"; \
                 #binding-cells = <0>; \
                 wait-ms = <10>; \
                 tap-ms = <10>; \
-                bindings = <&kp RA(dead) &kp LS(letter)>; \
+                bindings = <&kp LA(dead) &kp LS(letter)>; \
             }; \
         }; \
         behaviors { \
