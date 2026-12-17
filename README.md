@@ -16,8 +16,8 @@ It targets macOS. The accent layer relies on macOS dead keys and does not work o
 
 | Layer | How to reach it | What it has |
 |---|---|---|
-| BASE | default | letters; Option on a held `D`, Ctrl on held `Z` and `.`, Shift on held `/` and on the Enter thumb |
-| NAV | hold the left middle thumb, or hold right Option | digits, arrows, Home/End/PgUp/PgDn, Bluetooth profiles, right-click (right middle thumb), left-click and drag (right outer thumb), Shift+Enter |
+| BASE | default | letters; plain right Option on the right outer thumb (hold it for Superwhisper push-to-talk); Option on a held `D`, Ctrl on held `Z` and `.`, Shift on held `/` and on the Enter thumb |
+| NAV | hold the left middle thumb | digits, arrows, Home/End/PgUp/PgDn, Bluetooth profiles, right-click (right middle thumb), left-click and drag (right outer thumb), Shift+Enter |
 | SYM | hold the right middle thumb | symbols for code and regexes; the trackpad scrolls |
 | ADJ | hold NAV and SYM together | function keys, volume, play/pause |
 | HUN | hold Space | Hungarian accented letters |
