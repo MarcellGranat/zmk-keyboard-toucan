@@ -65,6 +65,16 @@ HUN_LETTER(hu_uu, J, U)  // ű
             bindings = <&mo>, <&kp>;
         };
 
+        // The ; key types Backspace. With a modifier held it is ; again, so Shift
+        // gives : and Option+; still reaches Neru. Plain ; is on NAV.
+        bs: bspc_semi {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp SEMI>;
+            mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL)>;
+            keep-mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL)>;
+        };
+
         // Home row mods: S = Ctrl, D = Option, F = Cmd on hold. A modifier only counts
         // after a 150 ms pause, so fast typing always gives the letter.
         hd: hold_d {
@@ -94,7 +104,7 @@ HUN_LETTER(hu_uu, J, U)  // ű
             display-name = "BASE";
             bindings = <
                 &kp TAB   &kp Q &kp W        &kp E &kp R &kp T            &kp Y &kp U &kp I     &kp O            &kp P              &kp BSPC
-                &kp LCTRL &kp A &hd LCTRL S  &hd LALT D &hd LGUI F &kp G       &kp H &kp J &kp K     &kp L            &kp SEMI           &kp SQT
+                &kp LCTRL &kp A &hd LCTRL S  &hd LALT D &hd LGUI F &kp G       &kp H &kp J &kp K     &kp L            &bs                &kp SQT
                 &kp LSHFT &kp Z       &kp X  &kp C &kp V &kp B            &kp N &kp M &kp COMMA &mt RCTRL DOT    &mt LSHFT FSLH     &kp ESC
                                 &mt LGUI ESC &lt NAV TAB &hs HUN SPACE    &mt RSHFT RET &lt SYM BSPC &kp RALT
             >;
@@ -104,7 +114,7 @@ HUN_LETTER(hu_uu, J, U)  // ű
             display-name = "NAV";
             bindings = <
                 &kp TAB     &kp N6          &kp N7       &kp N8       &kp N9       &kp N0         &kp N1   &kp N2    &kp N3    &kp N4    &kp N5 &kp BSPC
-                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN  &kp UP    &kp RIGHT &trans &trans
+                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN  &kp UP    &kp RIGHT &kp SEMI &trans
                 &kp LSHFT   &studio_unlock  &trans       &trans       &trans       &trans         &kp HOME &kp PG_DN &kp PG_UP &kp END   &trans &trans
                                                 &kp LGUI     &trans       &kp SPACE      &kp LS(RET)  &mkp RCLK   &mkp LCLK
             >;
