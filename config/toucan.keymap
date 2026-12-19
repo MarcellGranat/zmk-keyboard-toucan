@@ -9,6 +9,7 @@
 #define SYM  2
 #define ADJ  3
 #define HUN  4
+#define WS   5
 
 // Hungarian letters need the "ABC - Extended" input source on the host:
 // Option+E = acute, Option+U = umlaut, Option+J = double acute.
@@ -75,6 +76,19 @@ HUN_LETTER(hu_uu, J, U)  // ű
             keep-mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL)>;
         };
 
+        // D: tap for d, hold for Option plus the WS layer, so D + Y..P sends
+        // Option+1..5 (AeroSpace workspaces). Same timing as the home row mods.
+        hdw: hold_d_ws {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "D / Option + WS";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&opt_ws>, <&kp>;
+        };
+
         // Home row mods: S = Ctrl, D = Option, F = Cmd on hold. A modifier only counts
         // after a 150 ms pause, so fast typing always gives the letter.
         hd: hold_d {
@@ -86,6 +100,18 @@ HUN_LETTER(hu_uu, J, U)  // ű
             quick-tap-ms = <175>;
             require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
+        };
+    };
+
+    macros {
+        opt_ws: opt_ws {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT &mo WS>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo WS &kp LALT>
+                ;
         };
     };
 
@@ -104,7 +130,7 @@ HUN_LETTER(hu_uu, J, U)  // ű
             display-name = "BASE";
             bindings = <
                 &kp TAB   &kp Q &kp W        &kp E &kp R &kp T            &kp Y &kp U &kp I     &kp O            &kp P              &kp BSPC
-                &kp LCTRL &kp A &hd LCTRL S  &hd LALT D &hd LGUI F &kp G       &kp H &kp J &kp K     &kp L            &bs                &kp SQT
+                &kp LCTRL &kp A &hd LCTRL S  &hdw 0 D   &hd LGUI F &kp G       &kp H &kp J &kp K     &kp L            &bs                &kp SQT
                 &kp LSHFT &kp Z       &kp X  &kp C &kp V &kp B            &kp N &kp M &kp COMMA &mt RCTRL DOT    &mt LSHFT FSLH     &kp ESC
                                 &mt LGUI ESC &lt NAV TAB &hs HUN SPACE    &mt RSHFT RET &lt SYM BSPC &kp RALT
             >;
@@ -146,6 +172,16 @@ HUN_LETTER(hu_uu, J, U)  // ű
                 &trans &trans &trans &hu_ee &trans &trans     &trans &hu_ua &hu_ii &hu_oa &trans &trans
                 &trans &hu_aa &trans &trans &trans &trans     &trans &hu_ud &trans &hu_od &hu_oo &trans
                 &trans &trans &trans &trans &trans &trans     &trans &hu_uu &trans &trans &trans &trans
+                                     &trans &trans &trans     &trans &trans &trans
+            >;
+        };
+
+        ws {
+            display-name = "WS";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans     &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &trans
+                &trans &trans &trans &trans &trans &trans     &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans     &trans &trans &trans &trans &trans &trans
                                      &trans &trans &trans     &trans &trans &trans
             >;
         };
